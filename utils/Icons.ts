@@ -4,8 +4,7 @@ import { IoDiamondSharp } from "react-icons/io5";
 import { HiMiniPercentBadge } from "react-icons/hi2";
 import { FaTiktok } from "react-icons/fa";
 import { PiInstagramLogoFill } from "react-icons/pi";
-import { FaYoutube } from "react-icons/fa6";
-import { HiXCircle } from "react-icons/hi";
+import { FaYoutube, FaXTwitter } from "react-icons/fa6";
 export const Icons = {
   RightArrow: MdOutlineArrowRight,
   LeftArrow: MdOutlineArrowLeft,
@@ -15,5 +14,5 @@ export const Icons = {
   tiktok: FaTiktok,
   instagram: PiInstagramLogoFill,
   youtube: FaYoutube,
-  X: HiXCircle,
+  X: FaXTwitter,
 };

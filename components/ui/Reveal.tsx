@@ -26,9 +26,9 @@ export function Reveal({
 
   useEffect(() => {
     // If the browser doesn't support IntersectionObserver, trigger immediately
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      setHasAnimated(true);
-      return;
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setHasAnimated(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(

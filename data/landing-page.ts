@@ -234,6 +234,6 @@ export const landingPageData = {
       { icon: Icons.youtube, href: "#" },
       { icon: Icons.X, href: "#" },
     ],
-    copyright: "© 2025 Boostmycom. All rights reserved.",
+    copyright: `© ${new Date().getFullYear()} Boostmycom. All rights reserved.`,
   },
 };

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { landingPageData } from "@/data/landing-page";
 import Image from "next/image";
+import Link from "next/link";
 import { HiMenu, HiX } from "react-icons/hi";
 
 export const Header: React.FC = () => {
@@ -13,14 +14,14 @@ export const Header: React.FC = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-[#1b1b1b]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16 h-[72px] flex items-center justify-between gap-8">
         {/* Logo */}
-        <a href="/" className="relative flex-shrink-0 h-10 w-28">
+        <Link href="/" className="relative flex-shrink-0 h-10 w-28">
           <Image
             src={header.logo}
             alt="Boostmycom"
             fill
             className="object-contain object-left"
           />
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1">
