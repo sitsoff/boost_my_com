@@ -20,6 +20,23 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Docker
+
+Production (image standalone Node 24, utilisateur non-root, healthcheck) :
+
+```bash
+docker compose up -d --build          # http://localhost:3003
+HOST_PORT=8080 docker compose up -d   # autre port hôte
+```
+
+Dev avec hot-reload :
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+Sans compose : `docker build -t boost-my-com . && docker run -p 3003:3000 boost-my-com`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

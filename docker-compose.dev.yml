@@ -1,0 +1,13 @@
+# Dev avec hot-reload : docker compose -f docker-compose.dev.yml up --build
+services:
+  boost-my-com-dev:
+    build:
+      context: .
+      target: dev
+    container_name: boost-my-com-dev
+    ports:
+      - "${HOST_PORT:-3003}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next

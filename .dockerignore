@@ -1,6 +1,20 @@
-
+# Dépendances / builds locaux (réinstallés et rebuildés dans l'image)
 node_modules
 .next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Git, docs, Docker
 .git
-.env*
+.gitignore
 *.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Secrets & logs
+.env*
+*.pem
+npm-debug.log*
+.DS_Store
