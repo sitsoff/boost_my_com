@@ -1,54 +1,39 @@
 import React from "react";
 import { landingPageData } from "@/data/landing-page";
 import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow, SectionTitle } from "@/components/ui/Eyebrow";
 
 export const Method: React.FC = () => {
   const { method } = landingPageData;
 
   return (
-    <section id="method" className="bg-white py-28 sm:py-36">
+    <section id="method" className="bg-white py-20 lg:pt-[77px] lg:pb-[77px]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16">
+        {/* En-tête */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <Reveal direction="up" delay={0}>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-black/40 font-medium">
-                {method.sectionLabel}
-              </span>
+              <Eyebrow color="text-black">{method.sectionLabel}</Eyebrow>
             </Reveal>
             <Reveal direction="up" delay={80}>
-              <h2 className="mt-4 text-[clamp(32px,4.5vw,54px)] font-semibold leading-[1.1] tracking-[-0.03em] text-black">
-                {method.title}
-              </h2>
+              <SectionTitle className="mt-4">{method.title}</SectionTitle>
             </Reveal>
           </div>
-          <Reveal direction="up" delay={120}>
-            <span className="text-[13px] text-black/40 tracking-wide mb-1">
-              {method.subtitle}
-            </span>
+          <Reveal direction="up" delay={120} className="lg:mr-11">
+            <p className="text-[19px] leading-5 text-black">{method.subtitle}</p>
           </Reveal>
         </div>
 
-        {/* Steps grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border border-black/10 rounded-xl overflow-hidden">
+        {/* Étapes */}
+        <div className="mt-14 lg:mt-16 max-w-[1072px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-line">
           {method.steps.map((step, i) => (
-            <Reveal key={step.number} direction="up" delay={i * 60}>
-              <div
-                className={`flex flex-col gap-3 p-6 lg:p-8 h-full ${
-                  i < method.steps.length - 1
-                    ? "border-r border-black/10"
-                    : ""
-                } hover:bg-black/[0.02] transition-colors group`}
-              >
-                <span className="text-[11px] font-bold text-[#d01d21] tracking-widest">
+            <Reveal key={step.number} direction="up" delay={i * 60} className="h-full">
+              <div className="h-full min-h-[177px] border-r border-b border-line px-3 pt-10 pb-8 flex flex-col gap-5">
+                <span className="text-[12px] font-bold leading-4 tracking-[0.22em] text-brand">
                   {step.number}
                 </span>
-                <p className="text-[16px] font-semibold text-black leading-tight">
-                  {step.name}
-                </p>
-                <p className="text-[13px] text-black/45 leading-snug">
-                  {step.description}
-                </p>
+                <p className="text-[16px] font-medium leading-6 text-black">{step.name}</p>
+                <p className="text-[12px] leading-4 text-black">{step.description}</p>
               </div>
             </Reveal>
           ))}

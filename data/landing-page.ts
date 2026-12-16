@@ -1,8 +1,8 @@
-import { Icons } from "@/utils/Icons";
+// Tous les textes, liens et images de la page d'accueil.
+// Source du design : Figma « BOOSTMYSPORT » → page « boostmycom » → frame « Boostmycom ».
 
 export const landingPageData = {
   header: {
-    logo: "/assets/logo.png",
     nav: [
       { label: "About", href: "/#principle" },
       { label: "Contact", href: "/#contact" },
@@ -37,8 +37,8 @@ export const landingPageData = {
   },
 
   architecture: {
-    sectionLabel: "01 / Architecture",
-    title: "System Architecture.",
+    sectionLabel: "02 / Architecture",
+    titleLines: ["System", "Architecture."],
     description:
       "Four layers, vertically integrated. Each layer is independent, instrumented, and built to compound the layer above it.",
     flowLabel: "↓ FLOW",
@@ -59,15 +59,15 @@ export const landingPageData = {
         product: "Distribution",
       },
       {
-        name: "Foundation",
-        description: "Telephony, signal, infrastructure",
+        name: "Infrastructure",
+        description: "Telephony, signal, foundation",
         product: "VoxSun",
       },
     ],
   },
 
   method: {
-    sectionLabel: "02 / Method",
+    sectionLabel: "03 / Method",
     title: "Six steps. One system.",
     subtitle: "Linear process / Continuous loop",
     steps: [
@@ -81,11 +81,12 @@ export const landingPageData = {
   },
 
   results: {
-    sectionLabel: "03 / Evidence",
+    sectionLabel: "04 / Evidence",
     titleLines: ["Real systems.", "Measurable results."],
     featured: {
       category: "Featured / Sport",
-      title: "Jean Pascal vs Sergey Kovalev",
+      titleMain: "Jean Pascal",
+      titleSecondary: "vs Sergey Kovalev",
       description:
         "Distribution architecture deployed for a global boxing event. Signal owned end-to-end, from broadcast to deal flow.",
       stats: [
@@ -94,7 +95,6 @@ export const landingPageData = {
         { value: "1.4M", label: "PPV" },
         { value: "47", label: "Channels" },
       ],
-      image: "/assets/results-featured.png",
     },
     cases: [
       {
@@ -119,121 +119,81 @@ export const landingPageData = {
   },
 
   expertise: {
-    sectionLabel: "04 / Solutions",
+    sectionLabel: "05 / Solutions",
     title: "Strategic Expertise",
     subtitle: "Built for Growth-Focused Organizations",
-    categories: [
-      "Companies",
-      "Entrepreneurs",
-      "Public figures",
-      "Athletes",
-      "Organizations",
-    ],
-    images: [
-      { image: "/assets/expertise-companies.png", label: "Companies" },
-      { image: "/assets/expertise-entrepreneurs.png", label: "Entrepreneurs" },
-      { image: "/assets/expertise-figures.png", label: "Public figures" },
-      { image: "/assets/expertise-athletes.png", label: "Athletes" },
+    // `position` = cadrage de la photo (object-position), repris du Figma.
+    items: [
+      { label: "Companies", image: "/assets/expertise-companies.png", position: "50% 50%" },
+      { label: "Entrepreneurs", image: "/assets/expertise-entrepreneurs.png", position: "50% 25%" },
+      { label: "Public figures", image: "/assets/expertise-figures.png", position: "50% 21%" },
+      { label: "Athletes", image: "/assets/expertise-athletes.png", position: "50% 35%" },
+      { label: "Organizations", image: "/assets/expertise-companies.png", position: "50% 50%" },
     ],
   },
 
   systemComponents: {
-    sectionLabel: "05 / Components",
+    sectionLabel: "06 / Components",
     title: "System components.",
     description:
       "Modular by design. Composable by need. Each component operates independently and reports into the same revenue surface.",
     items: [
       { label: "Strategy", description: "Positioning, narrative, market map." },
-      {
-        label: "Production",
-        description: "Editorial, video, broadcast assets.",
-      },
-      {
-        label: "Distribution",
-        description: "Owned, earned, paid channels.",
-      },
-      {
-        label: "Conversion",
-        description: "Deal flow, pipeline, monetization.",
-      },
+      { label: "Production", description: "Editorial, video, broadcast assets." },
+      { label: "Distribution", description: "Owned, earned, paid channels." },
+      { label: "Conversion", description: "Deal flow, pipeline, monetization." },
     ],
   },
 
   systemOutput: {
-    sectionLabel: "06 / Output",
+    sectionLabel: "07 / Output",
     title: "System output.",
     subtitle: "Last 30 days · sample",
+    // Ajouter `video: "https://..."` à un élément pour rendre sa vignette cliquable.
     items: [
-      {
-        id: "#001",
-        duration: "02:14",
-        label: "Broadcast",
-        image: "/assets/expertise-companies.png",
-      },
-      {
-        id: "#003",
-        duration: "03:47",
-        label: "Campaign",
-        image: "/assets/expertise-entrepreneurs.png",
-      },
-      {
-        id: "#005",
-        duration: "01:58",
-        label: "Broadcast",
-        image: "/assets/expertise-figures.png",
-      },
-      {
-        id: "#007",
-        duration: "04:22",
-        label: "Distribution",
-        image: "/assets/expertise-athletes.png",
-      },
-    ],
+      { id: "#001", duration: "02:14", label: "Broadcast", image: "/assets/expertise-entrepreneurs.png" },
+      { id: "#002", duration: "03:47", label: "Broadcast", image: "/assets/expertise-figures.png" },
+      { id: "#003", duration: "01:58", label: "Broadcast", image: "/assets/expertise-athletes.png" },
+      { id: "#004", duration: "04:22", label: "Broadcast", image: "/assets/expertise-entrepreneurs.png" },
+      { id: "#005", duration: "02:36", label: "Broadcast", image: "/assets/expertise-figures.png" },
+      { id: "#006", duration: "03:05", label: "Broadcast", image: "/assets/expertise-athletes.png" },
+    ] as { id: string; duration: string; label: string; image: string; video?: string }[],
   },
 
-  cta: {
-    sectionLabel: "The Bottom Line",
-    title: "We build the system behind revenue.",
-    ctaLabel: "Start a Project",
-    href: "/pending",
+  conclusion: {
+    sectionLabel: "— Conclusion",
+    titleStart: "We build the system behind",
+    titleHighlight: "revenue.",
+    cta: { label: "Start a Project", href: "/pending" },
   },
 
   footer: {
-    logo: "/assets/white-logo.png",
-    tagline:
-      "Communication infrastructure for growth-focused organizations.",
-    sections: [
+    tagline: "Communication infrastructure for companies that intend to grow.",
+    columns: [
       {
-        title: "Services",
+        title: "System",
         links: [
-          { label: "Communication System", href: "/#architecture" },
+          { label: "Architecture", href: "/#architecture" },
           { label: "Method", href: "/#method" },
-          { label: "AI Sales", href: "/pending" },
-          { label: "Solutions", href: "/#expertise" },
-          { label: "Case Studies", href: "/#results" },
+          { label: "Components", href: "/#components" },
         ],
       },
       {
-        title: "Company",
+        title: "Stack",
+        // Ajouter un `href` quand les URLs des produits sont connues.
         links: [
-          { label: "About", href: "/#principle" },
-          { label: "Insights", href: "/pending" },
-          { label: "Contact", href: "/#contact" },
+          { label: "BoostMyDeal" },
+          { label: "VoxSun" },
+          { label: "BoostMySport" },
         ],
       },
-      {
-        title: "Legal",
-        links: [
-          { label: "Privacy Policy", href: "/pending" },
-          { label: "Terms of Service", href: "/pending" },
-        ],
-      },
-    ],
-    socials: [
-      { icon: Icons.instagram, href: "#" },
-      { icon: Icons.youtube, href: "#" },
-      { icon: Icons.X, href: "#" },
-    ],
-    copyright: "© 2025 Boostmycom. All rights reserved.",
+    ] as { title: string; links: { label: string; href?: string }[] }[],
+    contact: {
+      title: "Contact",
+      email: "hello@boostmycom.com",
+      location: "Montréal · Paris",
+    },
+    copyright: `© ${new Date().getFullYear()} BoostMyCom. All systems operational.`,
+    watermark: "BOOSTMYCOM",
   },
 };

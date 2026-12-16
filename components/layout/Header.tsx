@@ -1,53 +1,48 @@
 "use client";
 
 import { useState } from "react";
-import { landingPageData } from "@/data/landing-page";
-import Image from "next/image";
+import Link from "next/link";
 import { HiMenu, HiX } from "react-icons/hi";
+import { landingPageData } from "@/data/landing-page";
+import { Logo } from "@/components/ui/Logo";
 
 export const Header: React.FC = () => {
   const { header } = landingPageData;
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-[#1b1b1b]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-16 h-[72px] flex items-center justify-between gap-8">
-        {/* Logo */}
-        <a href="/" className="relative flex-shrink-0 h-10 w-28">
-          <Image
-            src={header.logo}
-            alt="Boostmycom"
-            fill
-            className="object-contain object-left"
-          />
-        </a>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-[6px] border-b border-line">
+      <div className="max-w-[1440px] mx-auto px-6 xl:px-[61px] h-20 flex items-center justify-between gap-8">
+        <Link href="/" aria-label="BoostMyCom — accueil" className="flex-shrink-0">
+          <Logo width={104} />
+        </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-[29px]">
           {header.nav.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="px-3 py-2 text-[14px] text-white/80 hover:text-white transition-colors whitespace-nowrap"
+              className="p-2.5 text-[14px] leading-5 text-white hover:text-white/70 transition-colors whitespace-nowrap"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* CTA */}
         <a
           href={header.cta.href}
-          className="hidden lg:inline-flex items-center justify-center h-9 px-4 rounded bg-[#d01d21] hover:bg-[#b81a1d] transition-colors text-white text-[14px] font-medium flex-shrink-0"
+          className="hidden xl:inline-flex items-center justify-center h-9 px-4 rounded bg-brand hover:bg-brand-hover transition-colors text-white text-[14px] leading-5 flex-shrink-0"
         >
           {header.cta.label}
         </a>
 
         {/* Mobile burger */}
         <button
-          className="lg:hidden text-white p-1"
+          className="xl:hidden text-white p-1"
           onClick={() => setMobileOpen((o) => !o)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <HiX size={24} /> : <HiMenu size={24} />}
         </button>
@@ -55,7 +50,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-black border-t border-[#1b1b1b] px-6 py-6 flex flex-col gap-4">
+        <div className="xl:hidden bg-black border-t border-line px-6 py-6 flex flex-col gap-4">
           {header.nav.map((item) => (
             <a
               key={item.label}
@@ -69,7 +64,7 @@ export const Header: React.FC = () => {
           <a
             href={header.cta.href}
             onClick={() => setMobileOpen(false)}
-            className="mt-2 inline-flex items-center justify-center h-9 px-4 rounded bg-[#d01d21] hover:bg-[#b81a1d] transition-colors text-white text-[14px] font-medium self-start"
+            className="mt-2 inline-flex items-center justify-center h-9 px-4 rounded bg-brand hover:bg-brand-hover transition-colors text-white text-[14px] self-start"
           >
             {header.cta.label}
           </a>

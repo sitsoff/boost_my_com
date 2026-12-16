@@ -7,6 +7,7 @@ import { Results } from "@/components/sections/Results";
 import { Expertise } from "@/components/sections/Expertise";
 import { SystemComponents } from "@/components/sections/SystemComponents";
 import { SystemOutput } from "@/components/sections/SystemOutput";
+import { Conclusion } from "@/components/sections/Conclusion";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <Expertise />
         <SystemComponents />
         <SystemOutput />
+        <Conclusion />
       </main>
     </div>
   );
