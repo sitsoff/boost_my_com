@@ -35,7 +35,7 @@ Dev avec hot-reload :
 docker compose -f docker-compose.dev.yml up --build
 ```
 
-Sans compose : `docker build -t boost-my-com . && docker run -p 3003:3000 boost-my-com`.
+Sans compose : `docker build -t boost-my-com . && docker run -p 3003:3003 boost-my-com`.
 
 ## Learn More
 

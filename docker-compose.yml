@@ -9,5 +9,5 @@ services:
     container_name: boost-my-com-app
     ports:
       # Port hôte configurable (3000-3002 déjà pris par les autres apps voxsun)
-      - "${HOST_PORT:-3003}:3000"
+      - "${HOST_PORT:-3003}:3003"
     restart: unless-stopped

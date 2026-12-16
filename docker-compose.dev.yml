@@ -6,7 +6,7 @@ services:
       target: dev
     container_name: boost-my-com-dev
     ports:
-      - "${HOST_PORT:-3003}:3000"
+      - "${HOST_PORT:-3003}:3003"
     volumes:
       - .:/app
       - /app/node_modules
