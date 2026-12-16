@@ -2,76 +2,38 @@ import React from "react";
 import Image from "next/image";
 import { landingPageData } from "@/data/landing-page";
 import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow, SectionTitle } from "@/components/ui/Eyebrow";
+
+type OutputItem = (typeof landingPageData.systemOutput.items)[number];
 
 export const SystemOutput: React.FC = () => {
   const { systemOutput } = landingPageData;
 
   return (
-    <section id="output" className="bg-[#0a0a0a] py-28 sm:py-36">
+    <section id="output" className="bg-black py-20 lg:pt-[181px] lg:pb-[154px]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+        {/* En-tête */}
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <Reveal direction="up" delay={0}>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-white/30 font-medium">
-                {systemOutput.sectionLabel}
-              </span>
+              <Eyebrow color="text-white">{systemOutput.sectionLabel}</Eyebrow>
             </Reveal>
             <Reveal direction="up" delay={80}>
-              <h2 className="mt-4 text-[clamp(32px,4.5vw,54px)] font-semibold leading-[1.1] tracking-[-0.03em] text-white">
+              <SectionTitle color="text-white" className="mt-4">
                 {systemOutput.title}
-              </h2>
+              </SectionTitle>
             </Reveal>
           </div>
-          <Reveal direction="up" delay={100}>
-            <span className="text-[13px] text-white/30 tracking-wide pb-1">
-              {systemOutput.subtitle}
-            </span>
+          <Reveal direction="up" delay={100} className="lg:mr-[113px]">
+            <p className="text-[19px] leading-5 text-white">{systemOutput.subtitle}</p>
           </Reveal>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Vignettes */}
+        <div className="mt-14 lg:mt-[90px] max-w-[984px] mx-auto grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-x-[91px] md:gap-y-[90px]">
           {systemOutput.items.map((item, i) => (
-            <Reveal key={item.id} direction="up" delay={i * 80}>
-              <div className="group relative aspect-video rounded-lg overflow-hidden bg-zinc-900 cursor-pointer">
-                {/* Thumbnail image */}
-                <div className="absolute inset-0">
-                  <Image
-                    src={item.image}
-                    alt={item.label}
-                    fill
-                    className="object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
-
-                {/* Play button overlay */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/30 transition-colors">
-                    <Image
-                      src="/assets/play-icon.svg"
-                      alt="Play"
-                      width={20}
-                      height={20}
-                      className="ml-0.5"
-                    />
-                  </div>
-                </div>
-
-                {/* Bottom meta */}
-                <div className="absolute bottom-0 left-0 right-0 p-3 flex items-center justify-between">
-                  <span className="text-[11px] text-white/60 font-mono">
-                    {item.id}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-white/50">{item.duration}</span>
-                    <span className="text-[10px] uppercase tracking-wider text-white/40 bg-white/10 px-2 py-0.5 rounded">
-                      {item.label}
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <Reveal key={item.id} direction="up" delay={(i % 3) * 80}>
+              <OutputTile item={item} />
             </Reveal>
           ))}
         </div>
@@ -79,3 +41,51 @@ export const SystemOutput: React.FC = () => {
     </section>
   );
 };
+
+function OutputTile({ item }: { item: OutputItem }) {
+  const content = (
+    <>
+      <Image
+        src={item.image}
+        alt={item.label}
+        fill
+        sizes="(max-width: 768px) 50vw, 268px"
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-black/30" />
+
+      {/* Libellé */}
+      <span className="absolute left-4 top-4 text-[12px] font-bold uppercase leading-[16.5px] tracking-[0.2em] text-white">
+        {item.label}
+      </span>
+
+      {/* Bouton play */}
+      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-16 sm:size-[86px] rounded-full border border-white bg-black/60 backdrop-blur-[5.5px] transition-transform duration-300 group-hover:scale-110">
+        <Image src="/assets/play.svg" alt="" width={31} height={31} />
+      </span>
+
+      {/* Méta */}
+      <span className="absolute inset-x-3 bottom-1.5 flex items-center justify-between text-[12px] leading-4 text-white">
+        <span>{item.id}</span>
+        <span>{item.duration}</span>
+      </span>
+    </>
+  );
+
+  const className =
+    "group relative block aspect-[267/334] overflow-hidden rounded-md bg-zinc-900";
+
+  return item.video ? (
+    <a
+      href={item.video}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Voir la vidéo ${item.id} — ${item.label}`}
+      className={className}
+    >
+      {content}
+    </a>
+  ) : (
+    <div className={className}>{content}</div>
+  );
+}

@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
+/* Design tokens (Figma « Boostmycom ») */
 @theme inline {
   --font-sans: var(--font-instrument-sans);
+  --color-brand: #d01d21;
+  --color-brand-hover: #b81a1d;
+  --color-muted: #868686;
+  --color-line: #1b1b1b;
+  --color-surface: #f1f1f1;
+  --color-ink: #020202;
 }
 
 body {

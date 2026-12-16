@@ -26,7 +26,11 @@ export function Reveal({
 
   useEffect(() => {
     // If the browser doesn't support IntersectionObserver, trigger immediately
-    if (!('IntersectionObserver' in window)) {
+    // No IntersectionObserver, or the user asked for reduced motion: show immediately
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       const frame = requestAnimationFrame(() => setHasAnimated(true));
       return () => cancelAnimationFrame(frame);
     }
@@ -78,7 +82,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`transition-all ease-[cubic-bezier(0.16,1,0.3,1)] ${className}`}
+      className={`transition-all motion-reduce:transition-none ease-[cubic-bezier(0.16,1,0.3,1)] ${className}`}
       style={{
         opacity: hasAnimated ? 1 : 0,
         transform: getTransform(),
